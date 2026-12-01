@@ -1,0 +1,14 @@
+# Git 이 무시할 파일 목록 (GitHub 에 올라가지 않음)
+# 1회차 파일에는 .venv/ 만 있었어요 → 우리 가상환경 이름 .py12_venv/ 를 꼭 추가!
+.env
+.venv/
+.venv_test
+.py12_venv/
+__pycache__/
+*.log
+samples/my_forecast_*.json
+
+01차시_API이해/
+02차시_슬랙봇/
+03차시_데이터처리/
+04차시_브리핑봇/
