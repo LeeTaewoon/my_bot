@@ -30,7 +30,7 @@ def replies(calls):
 
 def main():
     try:
-        import bot
+        import bot_backup_4
     except (ImportError, SyntaxError) as exc:
         print(f"[실패] bot.py 또는 1회차 모듈을 불러오지 못했어요: {exc}")
         print("my_bot에 bot.py와 app/이 있는지, 가상환경에서 라이브러리를 설치했는지 확인하세요.")
@@ -38,7 +38,7 @@ def main():
 
     def run(payload):
         try:
-            return run_command(bot, payload)
+            return run_command(bot_backup_4, payload)
         except Exception as exc:
             print(f"  함수 실행 오류: {type(exc).__name__}: {exc}")
             return []

@@ -160,16 +160,16 @@ def mission1_bot():
     g = "미션 ① /briefing"
     print("\n── 실습 미션 ① bot.py: /briefing 명령 ──")
     try:
-        import bot
+        import bot_backup_4
     except Exception as e:
         check(g, "bot.py 불러오기", False, import_hint(e, "exercise/bot.py 를 my_bot/ 에 복사"))
         return
-    if not hasattr(bot, "briefing_command"):
+    if not hasattr(bot_backup_4, "briefing_command"):
         check(g, "bot.py 에 briefing_command 있음", False, "exercise/bot.py 로 교체 (기존 파일은 백업)")
         return
     events = []
-    with patch.object(bot, "build_briefing", lambda symbols=None: f"브리핑:{symbols}"):
-        safe(bot.briefing_command, lambda: events.append(("ack", None)),
+    with patch.object(bot_backup_4, "build_briefing", lambda symbols=None: f"브리핑:{symbols}"):
+        safe(bot_backup_4.briefing_command, lambda: events.append(("ack", None)),
              lambda m: events.append(("respond", m)), {"text": ""})
     check(g, "ack() 를 먼저 한 번", events[:1] == [("ack", None)] and events.count(("ack", None)) == 1,
           "TODO(1): ack() 를 함수 첫 줄로")
